@@ -1,0 +1,361 @@
+localProcessExtensionHost.ts:351 [Extension Host] STOPPED on first line for debugging on port 53785
+R @ localProcessExtensionHost.ts:351
+await in R
+Q @ localProcessExtensionHost.ts:188
+start @ localProcessExtensionHost.ts:179
+FFe @ extensionHostManager.ts:116
+o @ instantiationService.ts:162
+createInstance @ instantiationService.ts:128
+Bb @ abstractExtensionService.ts:869
+Ab @ abstractExtensionService.ts:848
+zb @ abstractExtensionService.ts:834
+nb @ abstractExtensionService.ts:466
+mb @ abstractExtensionService.ts:459
+(anonymous) @ nativeExtensionService.ts:140
+requestIdleCallback
+MJ @ async.ts:1479
+Rw @ dom.ts:336
+(anonymous) @ nativeExtensionService.ts:139
+Promise.then
+ZRt @ nativeExtensionService.ts:137
+o @ instantiationService.ts:162
+x @ instantiationService.ts:295
+w @ instantiationService.ts:284
+v @ instantiationService.ts:273
+u @ instantiationService.ts:206
+s @ instantiationService.ts:190
+get @ instantiationService.ts:102
+(anonymous) @ workbench.ts:145
+invokeFunction @ instantiationService.ts:109
+startup @ workbench.ts:140
+open @ desktop.main.ts:140
+await in open
+JAn @ desktop.main.ts:434
+(anonymous) @ workbench.ts:544
+await in (anonymous)
+(anonymous) @ workbench.ts:545
+log.ts:440  INFO Started local extension host with pid 47151.
+log.ts:440  INFO Loading development extension at /Users/zhouxinyu/workspace/opencode/packages/vscode
+localProcessExtensionHost.ts:281 Extension Host
+localProcessExtensionHost.ts:282 Debugger attached.
+log.ts:440  INFO MCP Registry configured: https://api.mcp.github.com
+log.ts:440  INFO Settings Sync: Account status changed from uninitialized to unavailable
+log.ts:460   ERR [Extension Host] (node:47151) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code Helper (Plugin) --trace-deprecation ...` to show where the warning was created)
+error @ log.ts:460
+error @ log.ts:565
+error @ logService.ts:51
+mMs @ remoteConsoleUtil.ts:58
+$logExtensionHostMessage @ mainThreadConsole.ts:38
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+console.ts:139 [Extension Host] (node:47151) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Code Helper (Plugin) --trace-deprecation ...` to show where the warning was created) (at file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112)
+gMs @ console.ts:139
+$logExtensionHostMessage @ mainThreadConsole.ts:39
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+console.ts:139 [Extension Host] [provider] handleMessage called: ready client: false directory: true (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [provider] Early return - client or directory not ready (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [provider] handleMessage called: commands.list.request client: false directory: true (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [provider] Early return - client or directory not ready (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+log.ts:460   ERR [UriError]: Scheme contains illegal characters.: Error: [UriError]: Scheme contains illegal characters.
+    at V8 (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:64654)
+    at new Dd (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:68034)
+    at new Yr (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:69472)
+    at Dd.revive (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:69249)
+    at s9.call (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:92:108039)
+    at Xf.s (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:31:14894)
+    at Xf.q (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:31:14417)
+    at ca.value (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:31:13819)
+    at D.C (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2328)
+    at D (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2398)
+    at D.fire (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2615)
+    at ca.value (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:28:5390)
+    at D.C (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2328)
+    at D.fire (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2546)
+    at ca.value (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:28:5574)
+    at D.C (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2328)
+    at D.fire (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:30:2546)
+    at N (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:28:8307)
+    at IpcMainImpl.i (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/main.js:36:10846)
+    at IpcMainImpl.emit (node:events:531:35)
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:106626)
+    at Session.emit (node:events:519:28)
+error @ log.ts:460
+error @ log.ts:565
+error @ logService.ts:51
+oc @ workbench.ts:128
+(anonymous) @ workbench.ts:109
+onUnexpectedError @ errors.ts:65
+Dt @ errors.ts:110
+(anonymous) @ workbench.ts:102
+console.ts:139 [Extension Host] rejected promise not handled within 1 second: Error: listen EADDRINUSE: address already in use /var/folders/64/w3ffs1vn1cv375qj8_x3586m0000gn/T/vvbf9isaq9d.sock (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+gMs @ console.ts:139
+$logExtensionHostMessage @ mainThreadConsole.ts:39
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+console.ts:139 [Extension Host] stack trace: Error: listen EADDRINUSE: address already in use /var/folders/64/w3ffs1vn1cv375qj8_x3586m0000gn/T/vvbf9isaq9d.sock
+	at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+	at listenInCluster (node:net:1997:12)
+	at Server.listen (node:net:2119:5)
+	at new UnixSignal (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:7660:18)
+	at _BunDiagnosticsManager.getOrRecreateSignal (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10466:16)
+	at async _BunDiagnosticsManager.initialize (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10501:20)
+	at async registerDiagnosticsSocket (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10600:19) (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+gMs @ console.ts:139
+$logExtensionHostMessage @ mainThreadConsole.ts:39
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+mainThreadExtensionService.ts:79 [oven.bun-vscode]listen EADDRINUSE: address already in use /var/folders/64/w3ffs1vn1cv375qj8_x3586m0000gn/T/vvbf9isaq9d.sock
+$onExtensionRuntimeError @ mainThreadExtensionService.ts:79
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+mainThreadExtensionService.ts:80 Error: listen EADDRINUSE: address already in use /var/folders/64/w3ffs1vn1cv375qj8_x3586m0000gn/T/vvbf9isaq9d.sock
+	at Server.setupListenHandle [as _listen2] (node:net:1918:21)
+	at listenInCluster (node:net:1997:12)
+	at Server.listen (node:net:2119:5)
+	at new UnixSignal (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:7660:18)
+	at _BunDiagnosticsManager.getOrRecreateSignal (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10466:16)
+	at async _BunDiagnosticsManager.initialize (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10501:20)
+	at async registerDiagnosticsSocket (/Users/zhouxinyu/.vscode/extensions/oven.bun-vscode-0.0.32/dist/extension.js:10600:19)
+$onExtensionRuntimeError @ mainThreadExtensionService.ts:80
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+log.ts:460   ERR An unknown error occurred. Please consult the log for more details.
+error @ log.ts:460
+error @ log.ts:565
+error @ logService.ts:51
+oc @ workbench.ts:128
+(anonymous) @ workbench.ts:109
+onUnexpectedError @ errors.ts:65
+Dt @ errors.ts:110
+$onUnexpectedError @ mainThreadErrors.ts:21
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+console.ts:139 [Extension Host] rejected promise not handled within 1 second: TypeError: Cannot convert undefined or null to object (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+gMs @ console.ts:139
+$logExtensionHostMessage @ mainThreadConsole.ts:39
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+console.ts:139 [Extension Host] stack trace: TypeError: Cannot convert undefined or null to object
+	at push (<anonymous>) (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+gMs @ console.ts:139
+$logExtensionHostMessage @ mainThreadConsole.ts:39
+S @ rpcProtocol.ts:458
+Q @ rpcProtocol.ts:443
+M @ rpcProtocol.ts:373
+L @ rpcProtocol.ts:299
+(anonymous) @ rpcProtocol.ts:161
+C @ event.ts:1295
+fire @ event.ts:1326
+fire @ ipc.net.ts:652
+(anonymous) @ localProcessExtensionHost.ts:385
+log.ts:440  INFO [perf] Render performance baseline is 12ms
+console.ts:139 [Extension Host] [opencode] Starting event loop... (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: server.ready {type: 'server.ready', url: 'http://127.0.0.1:59806'}
+console.ts:139 [Extension Host] [opencode] Event stream connected (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:23925 [PromptInput] Commands received: 0 []
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 0 text: 
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "server.connected",
+    "properties": {}
+  }
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "server.connected",
+  "properties": {}
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: server.connected {}
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "project.updated",
+    "properties": {
+      "id": "102a49fc720ab2f37bcb5d15798a4bc5a3f7c47a",
+      "worktree": "/Users/zhouxinyu/workspace/cline",
+      "vcs": "git",
+      "icon": {
+        "url": "data:image/vnd.microsoft.icon;base64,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 (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "project.updated",
+  "properties": {
+    "id": "102a49fc720ab2f37bcb5d15798a4bc5a3f7c47a",
+    "worktree": "/Users/zhouxinyu/workspace/cline",
+    "vcs": "git",
+    "icon": {
+      "url": "data:image/vnd.microsoft.icon;base64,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 (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: project.updated {id: '102a49fc720ab2f37bcb5d15798a4bc5a3f7c47a', worktree: '/Users/zhouxinyu/workspace/cline', vcs: 'git', icon: {…}, time: {…}, …}
+webview.js:23925 [PromptInput] Commands received: 0 []
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 0 text: 
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "server.heartbeat",
+    "properties": {}
+  }
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "server.heartbeat",
+  "properties": {}
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: server.heartbeat {}
+webview.js:23925 [PromptInput] Commands received: 0 []
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 0 text: 
+webview.js:23925 [PromptInput] Commands received: 0 []
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 0 text: 
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "server.heartbeat",
+    "properties": {}
+  }
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "server.heartbeat",
+  "properties": {}
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: server.heartbeat {}
+console.ts:139 [Extension Host] [provider] Auto-loading commands: 22 (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: commands.list {type: 'commands.list', commands: Array(22)}
+webview.js:24408 [App] Received commands.list with 22 commands
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+webview.js:24378 [opencode webview] Received message: sessions.list {type: 'sessions.list', sessions: Array(18)}
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+console.ts:139 [Extension Host] [provider] handleMessage called: session.select client: true directory: true (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Fetching messages for session: ses_322baa6eaffedRMXD8gleZrOL8 (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Messages result: {data: Array(0), request: {…}, response: {…}} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Sending messages.list with 0 messages (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: messages.list {type: 'messages.list', sessionID: 'ses_322baa6eaffedRMXD8gleZrOL8', messages: Array(0)}
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: false commands.length: 22 text: 
+webview.js:24088 [PromptInput] handleChange: / sessionID: null disabled: false
+webview.js:24091 [PromptInput] slashIdx: 0
+webview.js:24095 [PromptInput] slash detected - query:  beforeSlash: 
+webview.js:24097 [PromptInput] Showing command menu
+webview.js:23925 [PromptInput] Commands received: 22 (22) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+webview.js:24122 [PromptInput] Rendering - showMenu: false showCommandMenu: true commands.length: 22 text: /
+webview.js:23898 [CommandMenu] Rendering - commands.length: 22 query:  activeIdx: 0
+webview.js:23902 [CommandMenu] Filtered commands: 22
+webview.js:160 Warning: Each child in a list should have a unique "key" prop.
+
+Check the render method of `CommandMenu`. See https://reactjs.org/link/warning-keys for more information.
+    at div
+    at CommandMenu (https://file+.vscode-resource.vscode-cdn.net/Users/zhouxinyu/workspace/opencode/packages/vscode/dist/webview.js:23896:26)
+    at PromptInput (https://file+.vscode-resource.vscode-cdn.net/Users/zhouxinyu/workspace/opencode/packages/vscode/dist/webview.js:23924:26)
+    at div
+    at div
+    at ChatPanel (https://file+.vscode-resource.vscode-cdn.net/Users/zhouxinyu/workspace/opencode/packages/vscode/dist/webview.js:24326:24)
+    at App (https://file+.vscode-resource.vscode-cdn.net/Users/zhouxinyu/workspace/opencode/packages/vscode/dist/webview.js:24374:61)
+printWarning @ webview.js:160
+error @ webview.js:144
+validateExplicitKey @ webview.js:1503
+validateChildKeys @ webview.js:1515
+createElementWithValidation @ webview.js:1619
+CommandMenu @ webview.js:23908
+renderWithHooks @ webview.js:14105
+mountIndeterminateComponent @ webview.js:16855
+beginWork @ webview.js:17836
+beginWork$1 @ webview.js:21680
+performUnitOfWork @ webview.js:21128
+workLoopSync @ webview.js:21064
+renderRootSync @ webview.js:21043
+performSyncWorkOnRoot @ webview.js:20801
+flushSyncCallbacks @ webview.js:11072
+flushSync @ webview.js:20886
+finishEventHandler @ webview.js:5481
+batchedUpdates @ webview.js:5494
+dispatchEventForPluginEventSystem @ webview.js:9111
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ webview.js:7390
+dispatchEvent @ webview.js:7384
+dispatchDiscreteEvent @ webview.js:7361
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "server.heartbeat",
+    "properties": {}
+  }
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "server.heartbeat",
+  "properties": {}
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: server.heartbeat {}
+console.ts:139 [Extension Host] [opencode] Raw event: {
+  "payload": {
+    "type": "server.heartbeat",
+    "properties": {}
+  }
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+console.ts:139 [Extension Host] [opencode] Using payload: {
+  "type": "server.heartbeat",
+  "properties": {}
+} (at console.<anonymous> (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/workbench/api/node/extensionHostProcess.js:215:30112))
+webview.js:24378 [opencode webview] Received message: event {type: 'event', event: {…}}
+webview.js:23607 [opencode reducer] Event: server.heartbeat {}

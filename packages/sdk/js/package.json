@@ -9,22 +9,34 @@
     "build": "bun ./script/build.ts"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./client": "./src/client.ts",
-    "./server": "./src/server.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
     "./v2": {
       "types": "./dist/v2/index.d.ts",
-      "default": "./src/v2/index.ts"
+      "default": "./dist/v2/index.js"
     },
     "./v2/client": {
       "types": "./dist/v2/client.d.ts",
-      "default": "./src/v2/client.ts"
+      "default": "./dist/v2/client.js"
     },
     "./v2/gen/client": {
       "types": "./dist/v2/gen/client/index.d.ts",
-      "default": "./src/v2/gen/client/index.ts"
+      "default": "./dist/v2/gen/client/index.js"
     },
-    "./v2/server": "./src/v2/server.ts"
+    "./v2/server": {
+      "types": "./dist/v2/server.d.ts",
+      "default": "./dist/v2/server.js"
+    }
   },
   "files": [
     "dist"

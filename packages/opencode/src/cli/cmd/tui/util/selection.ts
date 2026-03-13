@@ -17,7 +17,16 @@ export namespace Selection {
 
     Clipboard.copy(text)
       .then(() => toast.show({ message: "Copied to clipboard", variant: "info" }))
-      .catch(toast.error)
+      .catch((error) => {
+        if (error instanceof Clipboard.VSCodeRemoteClipboardError) {
+          toast.show({
+            message: `Clipboard unavailable in VS Code Remote. Content saved to temp file.`,
+            variant: "warning"
+          })
+        } else {
+          toast.error(error)
+        }
+      })
 
     renderer.clearSelection()
     return true

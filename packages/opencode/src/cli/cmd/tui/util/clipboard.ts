@@ -6,6 +6,7 @@ import { tmpdir } from "os"
 import path from "path"
 import { Filesystem } from "../../../../util/filesystem"
 import { Process } from "../../../../util/process"
+import * as fs from "fs"
 
 /**
  * Writes text to clipboard via OSC 52 escape sequence.
@@ -25,6 +26,47 @@ export namespace Clipboard {
   export interface Content {
     data: string
     mime: string
+  }
+
+  /**
+   * Custom error class for VS Code Remote clipboard issues
+   */
+  export class VSCodeRemoteClipboardError extends Error {
+    constructor(public readonly tmpFile: string) {
+      super(`Clipboard unavailable in VS Code Remote. Content saved to: ${tmpFile}`)
+      this.name = "VSCodeRemoteClipboardError"
+    }
+  }
+
+  /**
+   * Detects if running in VS Code Remote/Codespaces/Docker environment
+   * where OSC 52 clipboard is not supported.
+   *
+   * Environment indicators:
+   * - TERM_PROGRAM=vscode
+   * - VSCODE_IPC_HOOK_CLI is set (VS Code CLI IPC socket)
+   * - No DISPLAY (no X11)
+   * - XDG_SESSION_TYPE=tty or unset
+   */
+  export const isVSCodeRemoteEnvironment = lazy(() => {
+    if (process.env["TERM_PROGRAM"] !== "vscode") return false
+
+    // VS Code Remote SSH/Codespaces/container indicators
+    const hasVSCodeIPC = !!process.env["VSCODE_IPC_HOOK_CLI"]
+    const noDisplay = !process.env["DISPLAY"]
+    const isTTY = process.env["XDG_SESSION_TYPE"] === "tty" || !process.env["XDG_SESSION_TYPE"]
+
+    return hasVSCodeIPC && noDisplay && isTTY
+  })
+
+  /**
+   * For VS Code Remote environments where clipboard doesn't work,
+   * save content to a temp file so user can manually access it.
+   */
+  async function saveToTempFile(text: string): Promise<string> {
+    const tmpFile = path.join(tmpdir(), `opencode-clipboard-${Date.now()}.txt`)
+    await fs.promises.writeFile(tmpFile, text, "utf-8")
+    return tmpFile
   }
 
   export async function read(): Promise<Content | undefined> {
@@ -74,6 +116,57 @@ export namespace Clipboard {
   }
 
   const getCopyMethod = lazy(() => {
+    // Check if we're in VS Code Remote/Codespaces environment
+    // where OSC 52 doesn't work
+    if (isVSCodeRemoteEnvironment()) {
+      // First, try to use VS Code CLI if available
+      if (Bun.which("code")) {
+        console.log("clipboard: VS Code Remote detected, trying VS Code CLI")
+        return async (text: string) => {
+          try {
+            // Try using VS Code CLI to copy to clipboard
+            const proc = Process.spawn(["code", "--clipboard"], {
+              stdin: "pipe",
+              stdout: "ignore",
+              stderr: "ignore",
+            })
+            if (!proc.stdin) throw new Error("Failed to open stdin")
+            proc.stdin.write(text)
+            proc.stdin.end()
+            await proc.exited
+            console.log("clipboard: VS Code CLI copy successful")
+          } catch {
+            // VS Code CLI failed, fall back to temp file
+            console.log("clipboard: VS Code CLI failed, using temp file fallback")
+            const tmpFile = await saveToTempFile(text)
+            writeOsc52(text)
+            throw new VSCodeRemoteClipboardError(tmpFile)
+          }
+        }
+      }
+
+      console.log("clipboard: VS Code Remote/Codespaces detected, using temp file fallback")
+      return async (text: string) => {
+        const tmpFile = await saveToTempFile(text)
+        // Also try OSC 52 in case it works (future VS Code versions may support it)
+        writeOsc52(text)
+        // Throw error with instructions - caller should catch and show appropriate message
+        throw new VSCodeRemoteClipboardError(tmpFile)
+      }
+    }
+    // Check if we're in VS Code Remote/Codespaces environment
+    // where OSC 52 doesn't work
+    if (isVSCodeRemoteEnvironment()) {
+      console.log("clipboard: VS Code Remote/Codespaces detected, using temp file fallback")
+      return async (text: string) => {
+        const tmpFile = await saveToTempFile(text)
+        // Also try OSC 52 in case it works (future VS Code versions may support it)
+        writeOsc52(text)
+        // Throw error with instructions - caller should catch and show appropriate message
+        throw new VSCodeRemoteClipboardError(tmpFile)
+      }
+    }
+
     const os = platform()
 
     if (os === "darwin" && Bun.which("osascript")) {
@@ -151,8 +244,10 @@ export namespace Clipboard {
       }
     }
 
-    console.log("clipboard: no native support")
+    console.log("clipboard: using clipboardy fallback")
     return async (text: string) => {
+      // Try OSC 52 first as it may work in some terminals even without native support
+      writeOsc52(text)
       await clipboardy.write(text).catch(() => {})
     }
   })
