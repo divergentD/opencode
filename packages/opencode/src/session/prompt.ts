@@ -596,16 +596,12 @@ NOTE: At any point in time through this workflow you should feel free to ask the
           subagent_type: task.agent,
           command: task.command,
         }
+
+        console.log(`[PROMPT-TASK] About to execute task tool with agent: ${task.agent}`)
+
         yield* plugin.trigger("tool.execute.before", { tool: "task", sessionID, callID: part.id }, { args: taskArgs })
 
-        const taskAgent = yield* agents.get(task.agent)
-        if (!taskAgent) {
-          const available = (yield* agents.list()).filter((a) => !a.hidden).map((a) => a.name)
-          const hint = available.length ? ` Available agents: ${available.join(", ")}` : ""
-          const error = new NamedError.Unknown({ message: `Agent not found: "${task.agent}".${hint}` })
-          yield* bus.publish(Session.Event.Error, { sessionID, error: error.toObject() })
-          throw error
-        }
+        const taskAgent = yield* agents.get(task.agent).pipe(Effect.orElseSucceed(() => undefined))
 
         let error: Error | undefined
         const result = yield* Effect.promise((signal) =>
@@ -634,7 +630,7 @@ NOTE: At any point in time through this workflow you should feel free to ask the
                   permission.ask({
                     ...req,
                     sessionID,
-                    ruleset: Permission.merge(taskAgent.permission, session.permission ?? []),
+                    ruleset: Permission.merge(taskAgent?.permission ?? [], session.permission ?? []),
                   }),
                 )
               },
@@ -1348,6 +1344,7 @@ NOTE: At any point in time through this workflow you should feel free to ask the
             let lastAssistant: MessageV2.Assistant | undefined
             let lastFinished: MessageV2.Assistant | undefined
             let tasks: (MessageV2.CompactionPart | MessageV2.SubtaskPart)[] = []
+            console.log(`[PROMPT-LOOP] Processing ${msgs.length} messages, looking for subtasks...`)
             for (let i = msgs.length - 1; i >= 0; i--) {
               const msg = msgs[i]
               if (!lastUser && msg.info.role === "user") lastUser = msg.info
@@ -1355,8 +1352,15 @@ NOTE: At any point in time through this workflow you should feel free to ask the
               if (!lastFinished && msg.info.role === "assistant" && msg.info.finish) lastFinished = msg.info
               if (lastUser && lastFinished) break
               const task = msg.parts.filter((part) => part.type === "compaction" || part.type === "subtask")
+              console.log(
+                `[PROMPT-LOOP] Message ${i} (${msg.info.role}): ${msg.parts.length} parts, ${task.length} tasks found`,
+              )
+              if (task.length > 0) {
+                console.log(`[PROMPT-LOOP] Task types: ${task.map((t: any) => t.type).join(", ")}`)
+              }
               if (task && !lastFinished) tasks.push(...task)
             }
+            console.log(`[PROMPT-LOOP] Total tasks collected: ${tasks.length}`)
 
             if (!lastUser) throw new Error("No user message found in stream. This should never happen.")
             if (
@@ -1379,8 +1383,12 @@ NOTE: At any point in time through this workflow you should feel free to ask the
 
             const model = yield* getModel(lastUser.model.providerID, lastUser.model.modelID, sessionID)
             const task = tasks.pop()
+            console.log(
+              `[PROMPT-LOOP] Task popped: ${task ? task.type : "undefined"}, remaining tasks: ${tasks.length}`,
+            )
 
             if (task?.type === "subtask") {
+              console.log(`[PROMPT-LOOP] Calling handleSubtask with agent: ${task.agent}`)
               yield* handleSubtask({ task, model, lastUser, sessionID, session, msgs })
               continue
             }

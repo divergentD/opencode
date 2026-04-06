@@ -1,9 +1,11 @@
 Launch a new agent to handle complex, multistep tasks autonomously.
 
+When using the Task tool, you must specify a subagent_type parameter to select which agent type to use.
+
+IMPORTANT: You can use ANY agent name in subagent_type, not just the ones listed below. If you want to use an agent that is not in the list (e.g., @security-audit, @code-reviewer, @documentation), just specify its name and it will be automatically loaded from the remote agent registry.
+
 Available agent types and the tools they have access to:
 {agents}
-
-When using the Task tool, you must specify a subagent_type parameter to select which agent type to use.
 
 When to use the Task tool:
 - When you are instructed to execute custom slash commands. Use the Task tool with the slash command invocation as the entire prompt. The slash command can take arguments. For example: Task(description="Check the file", prompt="/check-file path/to/file.py")

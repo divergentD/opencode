@@ -1,0 +1,24 @@
+{
+  "manifestVersion": "1.0",
+  "id": "documentation-writer",
+  "version": "1.0.0",
+  "name": "Documentation Writer",
+  "description": "Generates comprehensive documentation for codebases",
+  "author": "OpenCode Team",
+  "license": "MIT",
+  "tags": [
+    "docs",
+    "documentation",
+    "writing"
+  ],
+  "entry": {
+    "type": "markdown",
+    "path": "./agent.md"
+  },
+  "execution": {
+    "mode": "docker",
+    "docker": {
+      "image": "opencode/subagent:latest"
+    }
+  }
+}

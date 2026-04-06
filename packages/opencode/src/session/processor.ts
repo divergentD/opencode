@@ -197,6 +197,8 @@ export namespace SessionProcessor {
               }
 
               const agent = yield* agents.get(ctx.assistantMessage.agent)
+              if (!agent) throw new Error(`agent ${ctx.assistantMessage.agent} not found`)
+
               yield* permission.ask({
                 permission: "doom_loop",
                 patterns: [value.toolName],

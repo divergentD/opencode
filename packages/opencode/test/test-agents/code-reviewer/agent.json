@@ -1,0 +1,21 @@
+{
+  "manifestVersion": "1.0",
+  "id": "code-reviewer",
+  "version": "1.0.0",
+  "name": "Code Reviewer",
+  "description": "Reviews code for best practices, performance, and maintainability",
+  "author": "OpenCode Team",
+  "license": "MIT",
+  "tags": [
+    "review",
+    "best-practices",
+    "performance"
+  ],
+  "entry": {
+    "type": "markdown",
+    "path": "./agent.md"
+  },
+  "execution": {
+    "mode": "local"
+  }
+}

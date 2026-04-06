@@ -1,0 +1,22 @@
+{
+  "manifestVersion": "1.0",
+  "id": "security-audit",
+  "version": "1.0.0",
+  "name": "Security Audit Agent",
+  "description": "Specialized agent for security code review and vulnerability detection",
+  "author": "OpenCode Team",
+  "license": "MIT",
+  "tags": [
+    "security",
+    "audit",
+    "review",
+    "vulnerability"
+  ],
+  "entry": {
+    "type": "markdown",
+    "path": "./agent.md"
+  },
+  "execution": {
+    "mode": "local"
+  }
+}

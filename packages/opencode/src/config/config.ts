@@ -591,6 +591,16 @@ export namespace Config {
         .describe("Maximum number of agentic iterations before forcing text-only response"),
       maxSteps: z.number().int().positive().optional().describe("@deprecated Use 'steps' field instead."),
       permission: Permission.optional(),
+      source: z
+        .object({
+          type: z.enum(["npm", "url", "github"]),
+          package: z.string().optional(),
+          url: z.string().optional(),
+          version: z.string().optional(),
+          registry: z.string().optional(),
+        })
+        .optional()
+        .describe("Remote source configuration for loading agent from external registry"),
     })
     .catchall(z.any())
     .transform((agent, ctx) => {
@@ -611,6 +621,7 @@ export namespace Config {
         "permission",
         "disable",
         "tools",
+        "source",
       ])
 
       // Extract unknown properties into options

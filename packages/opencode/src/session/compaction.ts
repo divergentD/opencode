@@ -170,6 +170,8 @@ export namespace SessionCompaction {
         }
 
         const agent = yield* agents.get("compaction")
+        if (!agent) throw new Error("compaction agent not found")
+
         const model = yield* Effect.promise(() =>
           agent.model
             ? Provider.getModel(agent.model.providerID, agent.model.modelID)

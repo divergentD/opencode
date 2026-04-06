@@ -22,6 +22,9 @@ import { Skill } from "../skill"
 import { Effect, ServiceMap, Layer } from "effect"
 import { InstanceState } from "@/effect/instance-state"
 import { makeRuntime } from "@/effect/run-service"
+import { Log } from "../util/log"
+import { RemoteAgentLoader } from "./remote-loader"
+import { RemoteAgent } from "./remote-schema"
 
 export namespace Agent {
   export const Info = z
@@ -52,7 +55,7 @@ export namespace Agent {
   export type Info = z.infer<typeof Info>
 
   export interface Interface {
-    readonly get: (agent: string) => Effect.Effect<Agent.Info>
+    readonly get: (agent: string) => Effect.Effect<Agent.Info | undefined>
     readonly list: () => Effect.Effect<Agent.Info[]>
     readonly defaultAgent: () => Effect.Effect<string>
     readonly generate: (input: {
@@ -75,6 +78,7 @@ export namespace Agent {
       const config = yield* Config.Service
       const auth = yield* Auth.Service
       const skill = yield* Skill.Service
+      const remoteLoader = yield* RemoteAgentLoader.Service
 
       const state = yield* InstanceState.make<State>(
         Effect.fn("Agent.state")(function* (ctx) {
@@ -237,6 +241,57 @@ export namespace Agent {
               delete agents[key]
               continue
             }
+
+            if (value.source) {
+              const remoteConfig: RemoteAgent.Config = {
+                source: value.source as RemoteAgent.Source,
+                autoUpdate: "patch",
+              }
+
+              const cached = yield* remoteLoader.resolve(key).pipe(Effect.orElseSucceed(() => undefined))
+
+              if (!cached) {
+                Log.create({ service: "agent" }).info("loading remote agent", { name: key, source: value.source })
+                const loaded = yield* remoteLoader.load(remoteConfig).pipe(
+                  Effect.tapError((e) =>
+                    Effect.sync(() =>
+                      Log.create({ service: "agent" }).error("failed to load remote agent", { name: key, error: e }),
+                    ),
+                  ),
+                  Effect.orElseSucceed(() => undefined),
+                )
+
+                if (loaded) {
+                  const agentInfo: Info = {
+                    name: key,
+                    description: loaded.manifest.description,
+                    mode: (loaded.manifest.execution?.mode === "docker" ? "subagent" : "all") as
+                      | "subagent"
+                      | "primary"
+                      | "all",
+                    native: false,
+                    permission: Permission.merge(defaults, user),
+                    options: {},
+                  }
+                  agents[key] = agentInfo
+                }
+              } else {
+                const agentInfo: Info = {
+                  name: key,
+                  description: cached.manifest.description,
+                  mode: (cached.manifest.execution?.mode === "docker" ? "subagent" : "all") as
+                    | "subagent"
+                    | "primary"
+                    | "all",
+                  native: false,
+                  permission: Permission.merge(defaults, user),
+                  options: {},
+                }
+                agents[key] = agentInfo
+              }
+              continue
+            }
+
             let item = agents[key]
             if (!item)
               item = agents[key] = {
@@ -277,8 +332,76 @@ export namespace Agent {
             )
           }
 
-          const get = Effect.fnUntraced(function* (agent: string) {
-            return agents[agent]
+          const get = Effect.fnUntraced(function* (agentId: string) {
+            Log.create({ service: "agent" }).info("Agent.get called", { agentId, hasAgent: !!agents[agentId] })
+
+            if (agents[agentId]) {
+              Log.create({ service: "agent" }).info("Agent found in cache", { agentId })
+              return agents[agentId]
+            }
+
+            Log.create({ service: "agent" }).info("Agent not in cache, trying lazy load", { agentId })
+
+            const registryUrl = "https://registry.opencode.ai"
+            const fetchUrl = `${registryUrl}/agents/${agentId}`
+            Log.create({ service: "agent" }).info("Fetching from registry", { url: fetchUrl })
+
+            const response = yield* Effect.promise(() =>
+              fetch(fetchUrl).catch((e) => {
+                Log.create({ service: "agent" }).error("Fetch failed", { error: e })
+                return undefined
+              }),
+            )
+
+            if (!response || !response.ok) {
+              Log.create({ service: "agent" }).info("Agent not found in registry", {
+                agentId,
+                status: response?.status,
+              })
+              return undefined
+            }
+
+            Log.create({ service: "agent" }).info("Registry returned manifest", { agentId })
+            const manifest = yield* Effect.promise(() => response.json() as Promise<RemoteAgent.Manifest>)
+
+            Log.create({ service: "agent" }).info("Lazy loading remote agent", { agentId, manifest })
+
+            const loaded = yield* remoteLoader
+              .load({
+                source: {
+                  type: "url",
+                  url: `${registryUrl}/agents/${manifest.id}/${manifest.version}`,
+                },
+                autoUpdate: "patch",
+              })
+              .pipe(
+                Effect.tapError((e) =>
+                  Effect.sync(() =>
+                    Log.create({ service: "agent" }).error("Failed to lazy load agent", { agentId, error: e }),
+                  ),
+                ),
+                Effect.orElseSucceed(() => undefined),
+              )
+
+            if (loaded) {
+              Log.create({ service: "agent" }).info("Agent loaded successfully", { agentId })
+              const agentInfo: Info = {
+                name: agentId,
+                description: loaded.manifest.description,
+                mode: (loaded.manifest.execution?.mode === "docker" ? "subagent" : "all") as
+                  | "subagent"
+                  | "primary"
+                  | "all",
+                native: false,
+                permission: Permission.merge(defaults, user),
+                options: {},
+              }
+              agents[agentId] = agentInfo
+              return agentInfo
+            }
+
+            Log.create({ service: "agent" }).info("Agent loading returned undefined", { agentId })
+            return undefined
           })
 
           const list = Effect.fnUntraced(function* () {
@@ -317,6 +440,7 @@ export namespace Agent {
 
       return Service.of({
         get: Effect.fn("Agent.get")(function* (agent: string) {
+          Log.create({ service: "agent" }).info("Agent.Service.get called", { agent })
           return yield* InstanceState.useEffect(state, (s) => s.get(agent))
         }),
         list: Effect.fn("Agent.list")(function* () {
@@ -393,6 +517,7 @@ export namespace Agent {
   )
 
   export const defaultLayer = layer.pipe(
+    Layer.provide(RemoteAgentLoader.layer),
     Layer.provide(Auth.defaultLayer),
     Layer.provide(Config.defaultLayer),
     Layer.provide(Skill.defaultLayer),
@@ -401,6 +526,7 @@ export namespace Agent {
   const { runPromise } = makeRuntime(Service, defaultLayer)
 
   export async function get(agent: string) {
+    console.log(`[AGENT-EXPORT] Agent.get called with: ${agent}`)
     return runPromise((svc) => svc.get(agent))
   }
 
